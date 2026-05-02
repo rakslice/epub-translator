@@ -307,6 +307,7 @@ class TranslatorEngine():
         return results
 
     def combine_words(self, text_list):
+        """ Combine the element texts into a passage separated by markers we can put through the translation all in one call"""
         combined_text = []
         combined_single = ''
         for text in text_list:
