@@ -161,6 +161,18 @@ def check_for_tool_updates():
         print('Something was wrong. Can not get the tool latest update!')
 
 
+def get_surrounding_whitespace(text):
+    start_index = len(text) - len(text.lstrip())
+    end_index = len(text.rstrip())
+    return text[:start_index], text[end_index:]
+
+
+def match_surrounding_whitespace_with_example(content, example, html_file):
+    assert example.strip() != ""
+    start, end = get_surrounding_whitespace(example)
+    return start + content.strip() + end
+
+
 class TranslatorEngine():
     def __init__(self):
         self.dest_lang = 'vi'
@@ -222,12 +234,15 @@ class TranslatorEngine():
             translated_text = self.translate_tag(text_list)
             nextpos = -1
 
+            assert len(text_list) == len(translated_text)
             for ele in epub_eles:
                 if isinstance(ele, element.NavigableString) and str(ele).strip() not in ['', 'html']:
                     nextpos += 1
                     if nextpos < len(translated_text):
                         content = self.replace_translation_dict(
                             translated_text[nextpos])
+                        if self.dest_lang not in ["jp", "zh", "th"]:
+                            content = match_surrounding_whitespace_with_example(content, text_list[nextpos], html_file)
                         ele.replace_with(element.NavigableString(content))
 
             with open(html_file, "w", encoding="utf-8") as w:
