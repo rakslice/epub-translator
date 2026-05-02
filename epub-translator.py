@@ -302,7 +302,7 @@ class TranslatorEngine():
                 combined_single = text
             if len(combined_single) >= self.max_trans_words:
                 combined_text.append(combined_single_prev)
-                combined_single = '\n-----\n' + text
+                combined_single = text
         combined_text.append(combined_single)
         return combined_text
 
